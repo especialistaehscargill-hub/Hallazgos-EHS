@@ -1,0 +1,110 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+      }
+    },
+    "findings": {
+      ".indexOn": [
+        "location"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || root.child('users').child(auth.uid).child('role').val() === 'BOT' || root.child('users').child(auth.uid).child('location').val() === 'ALL' || (query.orderByChild === 'location' && query.equalTo === root.child('users').child(auth.uid).child('location').val()))",
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || (newData.exists() && (root.child('users').child(auth.uid).child('location').val() === 'ALL' || (newData.child('location').val() === root.child('users').child(auth.uid).child('location').val() && (!data.exists() || data.child('location').val() === root.child('users').child(auth.uid).child('location').val())))))"
+      }
+    },
+    "locations": {
+      ".read": true,
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+    "thumbs": {
+      "$id": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (newData.exists() || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')"
+      }
+    },
+    "audit": {
+      ".indexOn": [
+        "ts"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && newData.child('uid').val() === auth.uid && newData.child('action').isString() && newData.child('action').val().length <= 80 && newData.child('detail').isString() && newData.child('detail').val().length <= 400 && auth != null && root.child('users').child(auth.uid).child('active').val() === true"
+      }
+    },
+    "reminders": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || root.child('users').child(auth.uid).child('role').val() === 'BOT')",
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || root.child('users').child(auth.uid).child('role').val() === 'BOT')"
+      }
+    },
+    "profiles": {
+      ".indexOn": [
+        "username"
+      ],
+      ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && query.orderByChild === 'username' && query.limitToFirst <= 1",
+      "$uid": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+        ".validate": "newData.hasChildren(['username','name'])",
+        "username": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 80"
+        },
+        "position": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "area": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "shift": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "bio": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "baseLocation": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "photo": {
+          ".validate": "newData.isString() && newData.val().length <= 40000 && newData.val().beginsWith('data:image/')"
+        },
+        "updatedAt": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "contacts": {
+      "$uid": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+        "phone": {
+          ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || root.child('contacts').child($uid).child('sharePhone').val() === true)",
+          ".validate": "newData.isString() && newData.val().length <= 25"
+        },
+        "email": {
+          ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || root.child('contacts').child($uid).child('shareEmail').val() === true)",
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "sharePhone": {
+          ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
+          ".validate": "newData.isBoolean()"
+        },
+        "shareEmail": {
+          ".read": "auth != null && root.child('users').child(auth.uid).child('active').val() === true",
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
