@@ -31,8 +31,8 @@ LA APLICACIÓN
 - Categorías sin número: Condiciones de Trabajo, Permisos de Trabajo, Guardas de Seguridad, Orden y Aseo.
 - SLA = Acuerdo de Nivel de Servicio (plazo máximo para cerrar). Tipo A 24 horas (crítico), Tipo B 15 días, Tipo C 30 días. Estados: Abierto, Vencido, Cerrado.
 - Se registra con área, clasificación, LIFEsaver/categoría, descripción, responsable, correo y foto de antes; se cierra con causa raíz, acción correctiva y foto de después. Solo el administrador gestiona usuarios y localidades y elimina hallazgos. Hay analítica y exportación a Excel con fotos.
-- El responsable se elige de una lista desplegable con los perfiles creados; al asignar un hallazgo, esa persona recibe una notificación (campana) dentro de la app. Reconocimiento e insignias son personales (de quien inició sesión).
-- Hay un chat interno entre perfiles (se puede reenviar un hallazgo para recordar un pendiente) y la pestaña Buenas prácticas, donde se comparten prácticas seguras, se aplauden y se reconoce a compañeros.
+- El responsable se escribe como texto; si coincide con un perfil creado, esa persona queda ligada al hallazgo. La campana avisa: hallazgos vencidos, hallazgos críticos Tipo A pendientes y exceso de hallazgos abiertos a cargo del usuario; cuando se sube un hallazgo Tipo A con LIFEsaver (a los perfiles de esa localidad) y cuando se publica una buena práctica (a todas las localidades). Reconocimiento e insignias son personales.
+- Hay una pestaña Buenas prácticas, donde se comparten prácticas seguras, se aplauden y se reconoce a compañeros.
 `;
 
 const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyB8YoGHI6d7m_qs-8JJN-FwpDZ6EVXwSlo";
