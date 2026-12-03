@@ -1,6 +1,6 @@
 // Service worker: permite instalar la app y abrir lo ya visitado aunque falle la red.
 // Nunca guarda datos de Firebase ni de la función del asistente.
-const CACHE = "ehs-v7";
+const CACHE = "ehs-v8";
 const PAGE = new URL("./index.html", self.location).href;
 const SHELL = [PAGE, new URL("./manifest.webmanifest", self.location).href, new URL("./icons/icon-192.png", self.location).href, new URL("./icons/icon-512.png", self.location).href, new URL("./icons/cargill-logo.png", self.location).href];
 const CDN = ["cdn.tailwindcss.com", "cdn.jsdelivr.net", "unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com", "www.gstatic.com"];
